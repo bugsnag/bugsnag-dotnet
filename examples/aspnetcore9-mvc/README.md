@@ -42,3 +42,12 @@ The example project is set up to use Bugsnag packages built locally from source.
     ```
 
 1. View the example page which will (most likely) be served at: http://localhost:5000
+
+### Running with Docker
+
+The Dockerfile uses Windows containers and must be built from the repository root, so that the locally packed notifier in `build/packages` is available. After running `.\build.ps1 --Target Pack`:
+
+```sh
+docker build -f examples/aspnetcore9-mvc/Dockerfile -t aspnetcore9-mvc .
+docker run -p 8080:8080 aspnetcore9-mvc
+```

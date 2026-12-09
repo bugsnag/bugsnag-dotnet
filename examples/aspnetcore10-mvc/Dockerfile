@@ -13,11 +13,16 @@ EXPOSE 8081
 # This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:10.0-nanoserver-ltsc2022 AS build
 ARG BUILD_CONFIGURATION=Release
+# The build context is the repository root (see DockerfileContext in aspnetcore10-mvc.csproj), so that the
+# locally packed notifier in build/packages is available. Run `.\build.ps1 --Target Pack` first.
+# nuget.config refers to ../../build/packages, so keep the same relative layout under /src.
 WORKDIR /src
-COPY ["aspnetcore10-mvc.csproj", "."]
+COPY ["build/packages/", "build/packages/"]
+COPY ["examples/aspnetcore10-mvc/nuget.config", "examples/aspnetcore10-mvc/"]
+COPY ["examples/aspnetcore10-mvc/aspnetcore10-mvc.csproj", "examples/aspnetcore10-mvc/"]
+WORKDIR "/src/examples/aspnetcore10-mvc"
 RUN dotnet restore "./aspnetcore10-mvc.csproj"
-COPY . .
-WORKDIR "/src/."
+COPY ["examples/aspnetcore10-mvc/", "."]
 RUN dotnet build "./aspnetcore10-mvc.csproj" -c %BUILD_CONFIGURATION% -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage

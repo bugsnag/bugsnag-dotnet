@@ -7,7 +7,7 @@
     <RootNamespace>aspnetcore10_mvc</RootNamespace>
     <UserSecretsId>87e9fb20-12fc-4f9a-8ea4-8bf6da27b4f5</UserSecretsId>
     <DockerDefaultTargetOS>Windows</DockerDefaultTargetOS>
-    <DockerfileContext>.</DockerfileContext>
+    <DockerfileContext>..\..</DockerfileContext>
   </PropertyGroup>
 
   <ItemGroup>

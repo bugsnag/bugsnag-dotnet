@@ -52,6 +52,31 @@ namespace Bugsnag.AspNet.Core.Tests
     private readonly FakeDelivery _delivery = new FakeDelivery();
     private readonly FakeSessionTracker _sessionTracker = new FakeSessionTracker();
 
+    private class FakeDelivery : IDelivery
+    {
+       private readonly System.Collections.Concurrent.ConcurrentQueue<Report> _reports =
+         new System.Collections.Concurrent.ConcurrentQueue<Report>();
+       public Report[] Reports => _reports.ToArray();
+       public void Send(IPayload payload)
+       {
+         if (payload is Report report)
+         {
+           _reports.Enqueue(report);
+         }
+       }
+    }
+    private class FakeSessionTracker : ISessionTracker
+    {
+       public int CreateSessionCalls { get; private set; }
+       public Session CurrentSession { get; private set; }
+       public void CreateSession()
+       {
+         CreateSessionCalls++;
+         CurrentSession = new Session();
+       }
+     }
+
+
     private async Task<WebApplication> StartApp(
       string environment,
       Action<Configuration> configure,

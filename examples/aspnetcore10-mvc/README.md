@@ -43,6 +43,15 @@ The example project is set up to use Bugsnag packages built locally from source.
 
 1. View the example page which will (most likely) be served at: http://localhost:5000
 
+### Running with Docker
+
+The Dockerfile uses Windows containers and must be built from the repository root, so that the locally packed notifier in `build/packages` is available. After running `.\build.ps1 --Target Pack`:
+
+```sh
+docker build -f examples/aspnetcore10-mvc/Dockerfile -t aspnetcore10-mvc .
+docker run -p 8080:8080 aspnetcore10-mvc
+```
+
 ## Exception handlers in .NET 10
 
 From .NET 10, ASP.NET Core no longer emits diagnostics for exceptions that are handled by an `IExceptionHandler` (registered with `AddExceptionHandler<T>()`) whose `TryHandleAsync` returns `true`, so BugSnag does not report them by default. To continue reporting these exceptions, set `SuppressDiagnosticsCallback` to return `false`, as shown in [Program.cs](Program.cs):
