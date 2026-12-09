@@ -1,6 +1,14 @@
 Changelog
 =========
 
+## TBD
+
+### Enhancements
+
+* Add `net9.0` and `net10.0` target frameworks to `Bugsnag.AspNet.Core`, and add .NET 9 and .NET 10 ASP.NET Core MVC example apps.
+  Note: from .NET 10, exceptions handled by an `IExceptionHandler` that returns `true` are not reported unless `ExceptionHandlerOptions.SuppressDiagnosticsCallback` returns `false`.
+  See the [.NET 10 example](examples/aspnetcore10-mvc/README.md#exception-handlers-in-net-10) for details.
+
 ## 4.1.1 (2026-04-21)
 
 ### Bug fixes

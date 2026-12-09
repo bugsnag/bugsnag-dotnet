@@ -4,9 +4,9 @@
 
 - Windows 10 or later
 - Docker for Windows
-- Visual Studio 2022 or later
+- Visual Studio 2026 or later (required to build the `net10.0` targets)
 - .NET SDK 6.0+
-- .NET SDK 8.0 (for running tests)
+- .NET SDK 8.0, 9.0 and 10.0 (for running tests)
 - .NET Framework 4.6.2 targeting pack
 
 ## Running the build script
