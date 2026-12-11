@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Bugsnag.Payload;
 using Xunit;
 
@@ -80,6 +81,29 @@ namespace Bugsnag.Tests.Payload
 
       Assert.Equal(updatedSeverity, @event.Severity);
       Assert.Contains("severityReason", @event.Keys);
+    }
+
+    [Fact]
+    public void CyclicInnerExceptionsAreIncludedOnce()
+    {
+      var inner = new System.Exception("inner");
+      var outer = new System.Exception("outer", inner);
+      // The inner exception of an exception can only be set by the constructor, so the only way to
+      // build a chain which contains a cycle is to set the backing field directly.
+      var innerExceptionField = typeof(System.Exception).GetField("_innerException", BindingFlags.Instance | BindingFlags.NonPublic);
+      Assert.NotNull(innerExceptionField);
+      innerExceptionField.SetValue(inner, outer);
+
+      var @event = new Event(
+        "1",
+        new App("version", "releaseStage", "type"),
+        new Device("hostname"),
+        outer,
+        HandledState.ForUnhandledException(),
+        Enumerable.Empty<Breadcrumb>(),
+        new Session());
+
+      Assert.Equal(new[] { "outer", "inner" }, @event.Exceptions.Select(e => e.ErrorMessage));
     }
 
     [Theory]
